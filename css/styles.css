@@ -1,0 +1,57 @@
+:root {
+  --bg: #f4f6fb; --card: #ffffff; --text: #1c2333; --muted: #5b6478;
+  --accent: #4f7cff; --accent-dark: #3560d8; --border: #dde3f0;
+  --danger: #c0392b; --warn-bg: #fff4e0; --warn-text: #8a5a00; --radius: 12px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+       background: var(--bg); color: var(--text); line-height: 1.5; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.site-header { background: linear-gradient(135deg, #2b3a67, #4f7cff); color: #fff;
+               padding: 2rem 1rem; text-align: center; }
+.site-header h1 { margin: 0 0 .35rem; font-size: clamp(1.5rem, 4vw, 2.2rem); }
+.site-header p { margin: 0; opacity: .9; }
+.layout { max-width: 960px; margin: 0 auto; padding: 1rem; display: grid; gap: 1rem; }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+        padding: 1.1rem; box-shadow: 0 1px 4px rgba(28, 35, 51, .06); }
+.card h2 { margin-top: 0; }
+.dashboard { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: .6rem; }
+.stat { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+        padding: .7rem; text-align: center; cursor: pointer; font: inherit; color: inherit; }
+.stat:hover, .stat:focus-visible { border-color: var(--accent); outline: 2px solid var(--accent); }
+.stat .count { display: block; font-size: 1.6rem; font-weight: 700; }
+.stat .label { color: var(--muted); font-size: .85rem; }
+.stat.active { background: #e8efff; border-color: var(--accent); }
+.form-grid, .toolbar { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: .8rem; }
+.form-grid .wide { grid-column: 1 / -1; }
+label { display: block; font-weight: 600; font-size: .9rem; margin-bottom: .25rem; }
+input, select, textarea { width: 100%; padding: .55rem .65rem; border: 1px solid var(--border);
+  border-radius: 8px; font: inherit; background: #fff; color: var(--text); }
+input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent); border-color: var(--accent); }
+.btn { padding: .55rem 1rem; border: 1px solid var(--border); border-radius: 8px;
+       background: #fff; color: var(--text); font: inherit; cursor: pointer; }
+.btn:hover { border-color: var(--accent); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+.btn.primary:hover { background: var(--accent-dark); }
+.btn.danger { color: var(--danger); }
+.form-actions { display: flex; gap: .6rem; margin-top: 1rem; flex-wrap: wrap; }
+.error { color: var(--danger); font-weight: 600; }
+.muted { color: var(--muted); }
+.list-header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.toolbar { margin-bottom: .5rem; }
+.empty { text-align: center; color: var(--muted); padding: 1.5rem 1rem;
+         border: 1px dashed var(--border); border-radius: var(--radius); }
+.app-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .7rem; }
+.app-item { border: 1px solid var(--border); border-radius: var(--radius); padding: .85rem 1rem;
+            display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.app-item h3 { margin: 0; font-size: 1.05rem; }
+.app-item .meta { color: var(--muted); font-size: .9rem; margin: .2rem 0; }
+.badge { display: inline-block; padding: .1rem .55rem; border-radius: 999px;
+         font-size: .78rem; font-weight: 700; background: #e8efff; color: #2b3a67; }
+.badge.Interview { background: #e2f4e5; } .badge.Offer { background: #d3f2d8; }
+.badge.Rejected { background: #fbe3e0; } .badge.Screening { background: #fff1cf; }
+.follow-up { background: var(--warn-bg); color: var(--warn-text); font-weight: 600;
+             padding: .1rem .55rem; border-radius: 999px; font-size: .78rem; }
+.app-actions { display: flex; gap: .5rem; align-items: flex-start; }
+.site-footer { text-align: center; color: var(--muted); padding: 1.5rem 1rem 2rem; font-size: .9rem; }
+@media (max-width: 560px) { .app-item { flex-direction: column; } }
